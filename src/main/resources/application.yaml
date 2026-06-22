@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ApiGateway
+
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: USERSERVICE
+              uri: lb://USERSERVICE
+              predicates:
+                - Path= /user/**,/admin/**,/auth/**
+              filters:
+                - AuthenticationFilter
+
+            - id: PRODUCTSERVICE
+              uri: lb://PRODUCTSERVICE
+              predicates:
+                - Path= /admin/**,/products/**,/categories/**,/internal/**
+              filters:
+                - AuthenticationFilter
+
+            - id: ORDERSERVICE
+              uri: lb://ORDERSERVICE
+              predicates:
+                - Path= /admin/**,/cart/**,/orders/**
+              filters:
+                - AuthenticationFilter
+
+jwt:
+  secret: sgRZt0pZT3qmuzqC5EQcFLVrxyoWSoZKmvRR8vmQ8Ps=
+  expiration: 600000
+
+
+#eureka:
+#  instance:
+#    prefer-ip-address: true
+#  client:
+#    fetch-registry: true
+#    register-with-eureka: true
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka
+
+
